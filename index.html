@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; line-height: 1.8; }
+        .app-container { max-width: 850px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .dropdown { padding: 5px; border: 2px solid #16a085; border-radius: 4px; font-weight: bold; }
+        .btn-check { margin-top: 20px; padding: 12px 25px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h2>PCP Manager: Footwear Manufacturing Narrative</h2>
+    <div id="para-container"></div>
+    <button class="btn-check" onclick="checkAll()">Analyze Industry Narrative</button>
+    <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
+</div>
+
+<script>
+const narratives = [
+    {
+        title: "1. Planning Philosophy & Complexity",
+        text: "As a Product Control Planning Manager, my focus is the seamless synchronization of global footwear production. [1] I view the supply chain as a dynamic system, I leverage data-driven forecasting to stabilize throughput. [2] I oversee multi-line production, I ensure that capacity utilization is balanced against shifting market demand. [3] the volatility of raw material sourcing, I maintain agile buffers to protect manufacturing schedules. [4] my rigorous monitoring of Work-In-Progress (WIP) levels, I prevent bottlenecks before they manifest. [5] I constantly refine our planning models to enhance operational excellence.",
+        options: [["Insofar as", "Finally"], ["Whereby", "Because"], ["Notwithstanding", "However"], ["By virtue of", "Therefore"], ["Concurrently", "Additionally"]],
+        ans: [0, 0, 0, 0, 1]
+    },
+    {
+        title: "2. Strategic Production Orchestration",
+        text: "Orchestrating the transition from prototyping to mass production is my core competency. [1] I align production milestones, I ensure every SKU meets the seasonal launch window. [2] I implement Lean manufacturing principles, I drive efficiencies across the assembly floor. [3] sudden changes in design specifications occur, I recalibrate the material requirement plan immediately. [4] this tactical responsiveness, I safeguard our commitment to on-time delivery. [5] I cultivate long-term partnerships with tier-one suppliers.",
+        options: [["Insofar as", "While"], ["Whereby", "Similarly"], ["Notwithstanding", "Insofar as"], ["By virtue of", "Additionally"], ["Concurrently", "Finally"]],
+        ans: [1, 0, 0, 0, 1]
+    },
+    {
+        title: "3. Supplier Management & Vertical Integration",
+        text: "Managing a global supplier base requires precise coordination and firm accountability. [1] I audit supplier capacity, I verify that performance aligns with our quality benchmarks. [2] I negotiate lead times, I secure competitive advantages that enhance our speed-to-market. [3] the geographical dispersion of our suppliers, I maintain centralized visibility through real-time ERP integration. [4] this deep integration, I minimize the risk of inventory stockouts. [5] I empower local teams to resolve operational discrepancies autonomously.",
+        options: [["Insofar as", "Finally"], ["Whereby", "Additionally"], ["Notwithstanding", "However"], ["By virtue of", "Concurrently"], ["Concurrently", "Finally"]],
+        ans: [0, 0, 0, 0, 1]
+    },
+    {
+        title: "4. Quality, Cost, and Delivery (QCD) Balance",
+        text: "The PCP role is defined by the constant balancing of QCD performance. [1] I analyze production variances, I detect inefficiencies in the stitching and assembly phases. [2] I manage material usage rates, I drive cost reductions without sacrificing durability. [3] intense pressure for seasonal volume growth, I ensure that quality control standards remain uncompromised. [4] systematic oversight of the production floor, I guarantee the consistency of the final product. [5] I pursue continuous improvement as a strategic imperative.",
+        options: [["Insofar as", "Finally"], ["Whereby", "Additionally"], ["Notwithstanding", "However"], ["By virtue of", "Concurrently"], ["Concurrently", "Finally"]],
+        ans: [0, 0, 0, 0, 1]
+    },
+    {
+        title: "5. Digital Transformation & Future-Ready Planning",
+        text: "Future-proofing our footwear production depends on digitalization. [1] I implement advanced planning systems, I gain granular control over resource allocation. [2] I harness predictive analytics, I optimize our inventory turn-rates. [3] high capital investment requirements exist, the long-term gains in operational clarity are indisputable. [4] leveraging digital twins in our planning, I accelerate our response to market fluctuations. [5] I commit to innovation to keep our manufacturing competitive globally.",
+        options: [["Insofar as", "Finally"], ["Whereby", "Additionally"], ["Notwithstanding", "However"], ["By virtue of", "Concurrently"], ["Concurrently", "Finally"]],
+        ans: [0, 0, 0, 0, 1]
+    }
+];
+
+function render() {
+    let html = "";
+    narratives.forEach((n, i) => {
+        html += `<h3>${n.title}</h3><p>${n.text.replace(/\[\d\]/g, (match) => {
+            let idx = parseInt(match[1]) - 1;
+            let opts = n.options[idx].map((o, optIdx) => `<option value="${optIdx}">${o}</option>`).join('');
+            return `<select id="s${i}_${idx}" class="dropdown"><option>Select...</option>${opts}</select>`;
+        })}</p>`;
+    });
+    document.getElementById('para-container').innerHTML = html;
+}
+
+function checkAll() {
+    let total = 0;
+    narratives.forEach((n, i) => {
+        n.options.forEach((_, idx) => {
+            if(document.getElementById(`s${i}_${idx}`).value == n.ans[idx]) total++;
+        });
+    });
+    document.getElementById('result').innerText = `Your Score: ${total}/25. ${total === 25 ? "Footwear Industry Discourse Mastered." : "Review your logical connectors—PCP management requires showing the causal link between your data-driven actions and operational efficiency."}`;
+}
+render();
+</script>
+</body>
+</html>
